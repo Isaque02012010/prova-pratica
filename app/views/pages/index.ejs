@@ -1,0 +1,68 @@
+<!DOCTYPE html>
+<html lang="pt-br">
+<head>
+    <meta charset="UTF-8">
+    <meta http-equiv="X-UA-Compatible" content="IE=edge">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Cálculo de Comissão progressiva - Tech Digital</title>
+</head>
+<body>
+ 
+    <%
+    // Inicializa os objetos para controlar o CSS de erro e as mensagens
+    var cssErro = {"nome":"", "cpf":"", "valorVenda":""} 
+    var msgErro = {"nome":"", "cpf":"", "valorVenda":""}
+ 
+    if(listaErros) { 
+        listaErros.errors.forEach(function(itemErro){
+            if (itemErro.path == "nome"){ 
+                cssErro.nome = "erro";
+                msgErro.nome = itemErro.msg;
+            } 
+            if (itemErro.path == "cpf"){ 
+                cssErro.cpf = "erro";
+                msgErro.cpf = itemErro.msg; 
+            } 
+            if (itemErro.path == "valorVenda"){
+                cssErro.valorVenda = "erro";
+                msgErro.valorVenda = itemErro.msg; 
+            } 
+        }); 
+    }; 
+    %>
+ 
+    <h1>Tech Digital - Cadastro de Vendas</h1>
+ 
+    <form method="post" action="/index">
+        <label for="nome">Nome Completo do Vendedor:</label>
+        <input type="text" name="nome" id="nome" value="<%= campos.nome %>" class="<%= cssErro.nome %>">
+        <span><%= msgErro.nome %></span>
+        <br><br>
+ 
+        <label for="cpf">CPF (Apenas números):</label>
+        <input type="text" name="cpf" id="cpf" maxlength="11" value="<%= campos.cpf %>" class="<%= cssErro.cpf %>">
+        <span><%= msgErro.cpf %></span> 
+        <br><br>
+ 
+        <label for="valorVenda">Valor Total da Venda (R$):</label>
+        <input type="text" name="valorVenda" id="valorVenda" value="<%= campos.valorVenda %>" class="<%= cssErro.valorVenda %>">
+        <div><%= msgErro.valorVenda %></div>
+        <br><br>
+ 
+        <input type="submit" value="Calcular Comissão">
+    </form>
+ 
+    <% if(resultado){ %>
+        <h2>Resumos dos Resultados:</h2>
+        <p><strong>Nome do Vendedor:</strong> <%= resultado.nome %> </p>
+        <p><strong>CPF:</strong> <%= resultado.cpf %> </p>
+        <p><strong>Valor da Venda:</strong> <%= resultado.valorVenda %> </p>
+        <p><strong>Percentual de Comissão Aplicado:</strong> <%= resultado.percentual %> </p>
+        <p><strong>Valor Total a Receber:</strong> <%= resultado.valorComissao %> </p>
+    <% } else { %>
+        <h2>Nenhum cálculo processado até o momento.</h2>
+    <% } %>
+ 
+</body>
+</html>
+ 
